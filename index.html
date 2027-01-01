@@ -1306,9 +1306,20 @@
 
     body.in-story, body.in-glance { overflow: hidden; }
     body.in-story #app-shell, body.in-story #top-bar,
-    body.in-glance #app-shell, body.in-glance #top-bar { display: none !important; }
+    body.in-glance #app-shell, body.in-glance #top-bar { visibility: hidden !important; pointer-events: none !important; }
     body.in-story #ambient-fx-canvas, body.in-glance #ambient-fx-canvas { z-index: 111; }
     body.in-story #petal-canvas, body.in-glance #petal-canvas { z-index: 112; }
+    .scroll-widget:not(.unrolled) { cursor: pointer; }
+    .scroll-widget:not(.unrolled) .scroll-body {
+      animation: scrollWarmGlow 2.4s ease-in-out infinite;
+    }
+    .scroll-widget:not(.unrolled) .tassel-handle {
+      animation: fingerPull 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollWarmGlow {
+      0%, 100% { box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 14px rgba(247,216,111,0.22); }
+      50% { box-shadow: 0 16px 36px rgba(0,0,0,0.5), 0 0 28px rgba(247,216,111,0.52); }
+    }
 
     /* Main Functions At-A-Glance Modal (Matches Style 2 Golden Reception Theme) */
     #glance-modal {
@@ -1671,7 +1682,7 @@
 
     body.in-explore { overflow: hidden; }
     body.in-explore #app-shell,
-    body.in-explore #top-bar { display: none !important; }
+    body.in-explore #top-bar { visibility: hidden !important; pointer-events: none !important; }
     body.in-explore #ambient-fx-canvas { z-index: 111; }
     body.in-explore #petal-canvas { z-index: 112; }
 
@@ -1823,18 +1834,18 @@
         <polygon class="star-draw" points="50,6 61,32 88,22 72,46 94,50 72,54 88,78 61,68 50,94 39,68 12,78 28,54 6,50 28,46 12,22 39,32" />
         <circle class="star-draw" cx="50" cy="50" r="14" />
       </svg>
-      <div class="loader-text" data-i18n="loadingMsg">Preparing Sacred Invitation</div>
+      <div class="loader-text" data-i18n="loadingMsg">A Little Story, A Lifetime of Togetherness</div>
       <div class="loader-pct" id="loader-pct">0%</div>
     </div>
 
     <div class="box-stage" id="box-stage">
-      <div class="opening-sub" data-i18n="openingBlessing">Shubho Bibaha · Nilanjana &amp; Bodhisatwa</div>
+      <div class="opening-sub" data-i18n="openingBlessing">Nilanjana &amp; Bodhisatwa · Our Wedding Invitation</div>
       <div class="box-3d-wrap" id="opening-box">
         <div class="box-base-shadow"></div>
         <div class="inner-card-layer"><img id="img-biyer-card" alt="Bengali Wedding Card" /></div>
         <div class="box-lid-layer"><img id="img-biyer-box" alt="Bengali Wedding Card Box" /></div>
       </div>
-      <button class="tap-cta" id="opening-cta" type="button" data-i18n="tapBox">Tap the box to open</button>
+      <button class="tap-cta" id="opening-cta" type="button" data-i18n="tapBox">Open Our Invitation</button>
     </div>
   </div>
 
@@ -1901,7 +1912,7 @@
           <div class="hero-welcome-arch"><img id="img-hero-asirbad-thumb" alt="Asirbad and Shubho Bibaha" /></div>
           <div style="min-width:0;">
             <div style="font-family:var(--font-display); font-size:13.5px; font-weight:700; color:#FCE68A; margin-bottom:2px;" data-i18n="heroBannerTitle">Asirbad &amp; Shubho Bibaha</div>
-            <div style="font-size:11px; line-height:1.4; color:#FFF3D6; opacity:0.95;" data-i18n="heroStoryNote">Following the sacred afternoon Asirbad at 126/37 Biswas Para Street, Santipur, the Debnath family joyfully welcomes you to bless the bride &amp; groom.</div>
+            <div style="font-size:11px; line-height:1.4; color:#FFF3D6; opacity:0.95;" data-i18n="heroStoryNote">As we celebrate the auspicious occasion of Asirbad and Shubho Bibaha, the Debnath family warmly invites you to join us and shower the couple with your blessings.</div>
           </div>
         </div>
 
@@ -1929,7 +1940,7 @@
         </div>
 
         <div class="hero-invite-box" style="padding:7px 14px; border-bottom:none;">
-          <div class="hero-invite-text write-line" style="transition-delay:0.8s;" data-i18n="heroInvite">By the grace of the Almighty and Rishi Prajapati's blessings, kindly grace the Asirbad and Shubho Bibaha with family on Saraswati Puja evening, share the wedding feast, and bless the newlyweds.</div>
+          <div class="hero-invite-text write-line" style="transition-delay:0.8s;" data-i18n="heroInvite">With the blessings of the Almighty and Rishi Prajapati, we invite you to join us with your family on the auspicious evening of Saraswati Puja. Come celebrate this special beginning, share in the festivities, and bless the couple as they embark on their journey together.</div>
           <div class="hero-date-plaque write-line" style="transition-delay:0.92s;">
             <div style="font-size:clamp(10.5px, 1.5dvh, 13px); font-weight:700; color:#FCE68A;" data-i18n="weddingDateHero">11th February, 2027 · Thursday · Asirbad&nbsp;5:30&nbsp;PM · Biye&nbsp;6:30&nbsp;PM</div>
             <div style="font-size:clamp(10.5px, 1.45dvh, 12px); color:#FFFDF5; margin-top:2px;" data-i18n="weddingVenueHero">Bride's Home · 126/37 Biswas Para Street, Santipur</div>
@@ -2039,7 +2050,7 @@
             <div class="tassel-handle" id="tassel-handle" title="Pull or tap to unroll">
               <div class="tassel-cord"></div><div class="tassel-knot"></div><div class="tassel-fringe"></div>
             </div>
-            <div class="pull-hint"><span class="pull-finger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span><span data-i18n="pullHint">Pull or tap tassel to reveal</span></div>
+            <div class="pull-hint"><span class="pull-finger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg></span><span data-i18n="pullHint">Tap card or pull tassel to reveal</span></div>
           </div>
 
           <div class="save-aside">
@@ -2152,7 +2163,7 @@
             </div>
             <button class="btn-primary btn-explore-art" id="btn-explore-rituals" type="button">
               <img class="btn-art-bg" id="img-rituals-btn-bg" alt="" />
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3C9.5 7 9.5 11 12 15C14.5 11 14.5 7 12 3Z"/><path d="M12 15C8 13 4.5 14 3 17C6 19 9.5 18 12 15Z"/><path d="M12 15C16 13 19.5 14 21 17C18 19 14.5 18 12 15Z"/></svg><span data-i18n="exploreRitualsBtn">Explore all Bengali rituals</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3C9.5 7 9.5 11 12 15C14.5 11 14.5 7 12 3Z"/><path d="M12 15C8 13 4.5 14 3 17C6 19 9.5 18 12 15Z"/><path d="M12 15C16 13 19.5 14 21 17C18 19 14.5 18 12 15Z"/></svg><span data-i18n="exploreRitualsBtn">Discover Our Wedding Traditions</span>
             </button>
           </div>
         </div>
@@ -2386,7 +2397,7 @@
               <div class="rec-welcome-arch"><img id="img-bodhuboron-thumb" alt="Bride's Welcome" /></div>
               <div style="min-width:0;">
                 <div style="font-family:var(--font-display); font-size:13.5px; font-weight:700; color:#7C1118; margin-bottom:2px;" data-i18n="bodhuBannerTitle">Grihapravesh &amp; Blessings</div>
-                <div style="font-size:11px; line-height:1.42; color:#4A2506; font-weight:600;" data-i18n="recStoryNote">Following the Bride's Welcome at 732 Prabhashpally, Ichapur, the Chowdhury family joyfully invites you to bless the newlyweds at the Reception.</div>
+                <div style="font-size:11px; line-height:1.42; color:#4A2506; font-weight:600;" data-i18n="recStoryNote">As Nilanjana begins a new chapter with the Chowdhury family, we warmly invite you to join us for an evening of celebration, togetherness and blessings at the Wedding Reception.</div>
               </div>
             </div>
 
@@ -2611,7 +2622,7 @@
       </div>
 
       <div class="closing-quote write-line" style="transition-delay:0.12s;" data-i18n="closingQuote">We can't wait to celebrate with you</div>
-      <div class="closing-blessing write-line" style="transition-delay:0.28s;" data-i18n="closingBlessing">Your warm presence and heartfelt blessings are the dearest gift as we step together into this sacred new journey ahead.</div>
+      <div class="closing-blessing write-line" style="transition-delay:0.28s;" data-i18n="closingBlessing">As we begin this new chapter together, having our loved ones by our side would mean the world to us. Your presence and blessings are the most precious gifts we could ask for.</div>
       <div class="closing-families write-line" style="transition-delay:0.44s;" data-i18n="closingFamilies">With love, the Chowdhury &amp; Debnath families</div>
 
         <div class="closing-hub-grid">
@@ -2635,20 +2646,20 @@
             <div class="story-teaser-row">
               <div class="story-thumb-ring"><img id="img-story-thumb-2" alt="From Facebook to Forever" /></div>
               <div style="text-align:left; max-width:250px;">
-                <div style="font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#FCD34D; font-weight:700;" data-i18n="storyTeaserKicker">Our 9-Year Journey</div>
+                <div style="font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#FCD34D; font-weight:700;" data-i18n="storyTeaserKicker">Our 9-Year Bond</div>
                 <div style="font-size:14.5px; color:#FFF8EC; font-weight:700;" data-i18n="storyTeaserTitle">From Facebook to Forever</div>
                 <div style="font-size:11.6px; color:#F5DEC0; margin-top:2px;" data-i18n="storyTeaserSub">2017 KGEC · Teacher's Day · TCS · Forever</div>
               </div>
             </div>
             <button class="btn-story-cta" id="btn-open-story-end" type="button">
-              <span>♥</span><span data-i18n="storyBtnLabel">Read Our 9-Year Love Story</span><span>→</span>
+              <span>♥</span><span data-i18n="storyBtnLabel">Take a Walk Through Our Story</span><span>→</span>
             </button>
           </div>
         </div>
         <div class="closing-travel-row">
           <button class="btn-explore-subtle" id="btn-open-explore" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            <span data-i18n="exploreBtnLabel">Explore Nearby Places &amp; Friday Kolkata Guide</span>
+            <span data-i18n="exploreBtnLabel">Exploring Around? Here's Your Little Travel Guide</span>
             <span>→</span>
           </button>
         </div>
@@ -2823,8 +2834,8 @@
         </div>
       </div>
       <div class="st-top-center">
-        <div class="st-top-title" id="ex-top-title">Guest Travel Guide</div>
-        <div class="st-step-pill" id="ex-top-pill">Nearby &amp; Kolkata</div>
+        <div class="st-top-title" id="ex-top-title">A Little Guide for Our Guests</div>
+        <div class="st-step-pill" id="ex-top-pill">Travel Info</div>
       </div>
       <div class="st-top-right">
         <button class="top-pill st-music-btn paused" id="ex-music-btn" type="button" aria-label="Toggle music">
@@ -2836,8 +2847,8 @@
     </div>
 
     <div class="ex-tabs-bar">
-      <button class="ex-tab-btn active" id="ex-tab-near" type="button">Nearby Places · Short Distance</button>
-      <button class="ex-tab-btn" id="ex-tab-kol" type="button">Kolkata Guide · Fri 12 Feb</button>
+      <button class="ex-tab-btn active" id="ex-tab-near" type="button">Places Close By</button>
+      <button class="ex-tab-btn" id="ex-tab-kol" type="button">A Day in Kolkata</button>
     </div>
 
     <div class="ex-scroll" id="ex-scroll">
@@ -2856,14 +2867,14 @@
 
     const I18N = {
       en: {
-        loadingMsg: "Preparing Sacred Invitation",
-        openingBlessing: "Shubho Bibaha · Nilanjana & Bodhisatwa",
-        tapBox: "Tap the box to open",
+        loadingMsg: "A Little Story, A Lifetime of Togetherness",
+        openingBlessing: "Nilanjana & Bodhisatwa · Our Wedding Invitation",
+        tapBox: "Open Our Invitation",
         tapCard: "Tap the card to open",
         prajapatiLine: "|| Shree Shree Prajapataye Namah ||",
         togetherLine: "Together with their families",
         heroBannerTitle: "Asirbad & Shubho Bibaha",
-        heroStoryNote: "Following the sacred afternoon Asirbad at 126/37 Biswas Para Street, Santipur, the Debnath family joyfully welcomes you to bless the bride & groom.",
+        heroStoryNote: "As we celebrate the auspicious occasion of Asirbad and Shubho Bibaha, the Debnath family warmly invites you to join us and shower the couple with your blessings.",
         heroHostedBy: "Mr. Swapan Kumar Debnath & Mrs. Shilpi Debnath cordially invite you to the",
         heroScriptHeading: "Shubho Bibaha",
         heroOfDaughter: "of their beloved daughter",
@@ -2874,7 +2885,7 @@
         groomParents: "Son of Mr. Bhabatosh Chowdhury & Mrs. Shikha Chowdhury",
         ampWord: "With",
         withWord: "With",
-        heroInvite: "By the grace of the Almighty and Rishi Prajapati's blessings, kindly grace the Asirbad and Shubho Bibaha with family on Saraswati Puja evening, share the wedding feast, and bless the newlyweds.",
+        heroInvite: "With the blessings of the Almighty and Rishi Prajapati, we invite you to join us with your family on the auspicious evening of Saraswati Puja. Come celebrate this special beginning, share in the festivities, and bless the couple as they embark on their journey together.",
         weddingDateHero: "11th February, 2027 · Thursday · Asirbad 5:30 PM · Biye 6:30 PM",
         scrollHint: "Scroll",
         saveKicker: "Auspicious Muhurat",
@@ -2883,14 +2894,14 @@
         scrollMainDate: "11th February, 2027",
         scrollTime: "Thursday · Evening 5:30 PM onwards",
         scrollVenue: "126/37, Biswas Para Street, Santipur, Nadia",
-        pullHint: "Pull or tap tassel to reveal",
+        pullHint: "Tap card or pull tassel to reveal",
         verseTrans: "“This heart of mine is yours, and that heart of yours is mine.”",
         cdDays: "days", cdHrs: "hrs", cdMin: "min", cdSec: "sec",
         addCal: "Add to Calendar",
         fnKicker: "Festivities & Dress Code",
         fnTitle: "Wedding Functions",
         ritualsIntro: "Discover the soulful stories behind every Bengali wedding tradition",
-        exploreRitualsBtn: "Explore all Bengali rituals",
+        exploreRitualsBtn: "Discover Our Wedding Traditions",
         locKicker: "Bride's Residence",
         wedLocTitle: "Wedding Location",
         wedVenueFull: "Bride's Home, Biswas Para Street, Santipur",
@@ -2902,7 +2913,7 @@
         recTitle: "Welcome Home, Bride",
         bodhuBannerTitle: "Grihapravesh & Blessings",
         bodhuBannerText: "Stepping gracefully over crimson alta & milk into the Chowdhury home, welcomed with conch shells, earthen lamps, and warm blessings from elders.",
-        recStoryNote: "Following the Bride's Welcome at 732 Prabhashpally, Ichapur, the Chowdhury family joyfully invites you to bless the newlyweds at the Reception.",
+        recStoryNote: "As Nilanjana begins a new chapter with the Chowdhury family, we warmly invite you to join us for an evening of celebration, togetherness and blessings at the Wedding Reception.",
         recHostedBy: "Mr. Bhabatosh Chowdhury & Mrs. Shikha Chowdhury cordially invite you to the",
         recScriptHeading: "Wedding Reception",
         recOfSon: "of their beloved son",
@@ -2914,31 +2925,31 @@
         recLocKicker: "Reception Venue",
         recLocTitle: "Reception Location",
         closingQuote: "We can't wait to celebrate with you",
-        closingBlessing: "Your warm presence and heartfelt blessings are the dearest gift as we step together into this sacred new journey ahead.",
+        closingBlessing: "As we begin this new chapter together, having our loved ones by our side would mean the world to us. Your presence and blessings are the most precious gifts we could ask for.",
         closingFamilies: "With love, the Chowdhury & Debnath families",
         ritModalHeader: "Bengali Wedding Traditions",
         ritBack: "Back",
         playLabel: "Play",
         pauseLabel: "Pause",
-        storyTeaserKicker: "Our 9-Year Journey",
+        storyTeaserKicker: "Our 9-Year Bond",
         storyTeaserTitle: "From Facebook to Forever",
         storyTeaserSub: "2017 KGEC · Teacher's Day · TCS · Forever",
-        storyBtnLabel: "Read Our 9-Year Love Story",
+        storyBtnLabel: "Take a Walk Through Our Story",
         glanceTeaserKicker: "11 – 13 Feb 2027",
         glanceTeaserTitle: "Main Functions at a Glance",
         glanceTeaserSub: "Briddhi · Haldi · Biye · Reception Timings",
         glanceBtnLabel: "View Full Schedule",
-        exploreBtnLabel: "Explore Nearby Places & Friday Kolkata Guide"
+        exploreBtnLabel: "Exploring Around? Here's Your Little Travel Guide"
       },
       bn: {
-        loadingMsg: "শুভ আমন্ত্রণপত্র সাজানো হচ্ছে",
-        openingBlessing: "শুভবিবাহ · নীলাঞ্জনা ও বোধিসত্ত্ব",
-        tapBox: "বাক্সটি স্পর্শ করে খুলুন",
+        loadingMsg: "একটি ছোট্ট গল্প, সারাজীবনের পথচলা",
+        openingBlessing: "নীলাঞ্জনা ও বোধিসত্ত্ব · আমাদের বিয়ের আমন্ত্রণ",
+        tapBox: "আমন্ত্রণপত্রটি খুলুন",
         tapCard: "কার্ডটি স্পর্শ করে প্রবেশ করুন",
         prajapatiLine: "॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥",
         togetherLine: "সপরিবারে সাদর আমন্ত্রণ",
         heroBannerTitle: "শুভ আশীর্বাদ ও বিবাহ",
-        heroStoryNote: "১২৬/৩৭ বিশ্বাসপাড়া স্ট্রিট, শান্তিপুরে কন্যার শুভ আশীর্বাদ ও মাঙ্গলিক বিবাহ বাসরে দেবনাথ পরিবারের পক্ষ থেকে সবান্ধবে সাদর আমন্ত্রণ।",
+        heroStoryNote: "শুভ আশীর্বাদ ও বিবাহের পুণ্যলগ্নে দেবনাথ পরিবারের পক্ষ থেকে আপনাদের সাদর আমন্ত্রণ—আসুন, নবদম্পতিকে আপনাদের স্নেহাশীষে ভরিয়ে দিন।",
         heroHostedBy: "শ্রী স্বপন কুমার দেবনাথ ও শ্রীমতী শিল্পী দেবনাথের স্নেহের কন্যার",
         heroScriptHeading: "শুভ বিবাহ",
         heroOfDaughter: "সাদর আমন্ত্রণ",
@@ -2949,7 +2960,7 @@
         groomParents: "শ্রী ভবতোষ চৌধুরী ও শ্রীমতী শিখা চৌধুরীর পুত্র",
         ampWord: "সহ",
         withWord: "সহ",
-        heroInvite: "পরম মঙ্গলময় ঈশ্বরের কৃপায় ও প্রজাপতি ঋষির আশীর্বাদে, বিদ্যা-দেবীর পূজার পুণ্যলগ্নে শুভবিবাহ অনুষ্ঠানে সবান্ধবে উপস্থিত থাকিয়া প্রীতিভোজে যোগদান ও নবদম্পতিকে আশীর্বাদ দানে বাধিত করিবেন।",
+        heroInvite: "পরম করুণাময় ঈশ্বরের কৃপায় ও ঋষি প্রজাপতির আশীর্বাদে, সরস্বতী পূজার পুণ্য সন্ধ্যায় সপরিবারে আমন্ত্রণ জানাই। এই নতুন সূচনায় অংশ নিয়ে উৎসবে শামিল হোন ও নবদম্পতিকে আশীর্বাদ করুন।",
         weddingDateHero: "২৭শে মাঘ, ১৪৩৩ বঙ্গাব্দ (১১ই ফেব্রু, ২০২৭) · আশীর্বাদ ৫:৩০ · বিবাহ ৬:৩০",
         scrollHint: "নিচে দেখুন",
         saveKicker: "শুভ বিবাহ লগ্ন",
@@ -2958,14 +2969,14 @@
         scrollMainDate: "২৭শে মাঘ, ১৪৩৩ · ১১ই ফেব্রুয়ারি, ২০২৭",
         scrollTime: "বৃহস্পতিবার · সন্ধ্যা ৫:৩০ ঘটিকা হইতে (লগ্ন ৫:২৬ - ৯:১৬)",
         scrollVenue: "১২৬/৩৭, বিশ্বাসপাড়া স্ট্রিট, শান্তিপুর, নদীয়া",
-        pullHint: "টেনে বা স্পর্শ করে দিনক্ষণ দেখুন",
+        pullHint: "কার্ডটি স্পর্শ করুন বা টেনে দিনক্ষণ দেখুন",
         verseTrans: "",
         cdDays: "দিন", cdHrs: "ঘণ্টা", cdMin: "মিনিট", cdSec: "সেকেন্ড",
         addCal: "ক্যালেন্ডারে যোগ করুন",
         fnKicker: "অনুষ্ঠানসূচি ও পোশাকবিধি",
         fnTitle: "বিবাহের অনুষ্ঠানসমূহ",
         ritualsIntro: "বাঙালি বিয়ের প্রতিটি ঐতিহ্যবাহী আচার ও গল্প জানুন",
-        exploreRitualsBtn: "বাঙালি বিয়ের সমস্ত রীতিনীতি দেখুন",
+        exploreRitualsBtn: "আমাদের বিয়ের ঐতিহ্য ও আচার জানুন",
         locKicker: "কনের বাসভবন",
         wedLocTitle: "বিবাহ বাসরের ঠিকানা",
         wedVenueFull: "কনের বাসভবন, বিশ্বাস পাড়া স্ট্রিট, শান্তিপুর",
@@ -2977,7 +2988,7 @@
         recTitle: "ঘরে এলো নতুন বধূ",
         bodhuBannerTitle: "গৃহপ্রবেশ ও শুভ আশীর্বাদ",
         bodhuBannerText: "দুধ-আলতায় রাঙা পায়ে চৌধুরী পরিবারে নববধূর প্রবেশ, শঙ্খধ্বনি, প্রদীপ ও গুরুজনদের স্নেহময় আশীর্বাদে বধূবরণ।",
-        recStoryNote: "৭৩২, প্রভাসপল্লী, ইছাপুরে বধূবরণের পর চৌধুরী পরিবারের পক্ষ থেকে শুভ প্রীতিভোজের সাদর আমন্ত্রণ।",
+        recStoryNote: "চৌধুরী পরিবারে নীলাঞ্জনার নতুন অধ্যায়ের সূচনায়—শুভ বৌভাত ও প্রীতিভোজের সন্ধ্যায় আনন্দ, ভালোবাসা ও আশীর্বাদের আসরে আপনাদের সাদর আমন্ত্রণ।",
         recHostedBy: "শ্রী ভবতোষ চৌধুরী ও শ্রীমতী শিখা চৌধুরীর স্নেহের পুত্রের",
         recScriptHeading: "শুভ বৌভাত ও প্রীতিভোজ",
         recOfSon: "সাদর আমন্ত্রণ",
@@ -2989,21 +3000,21 @@
         recLocKicker: "প্রীতিভোজের স্থান",
         recLocTitle: "রিসেপশনের ঠিকানা",
         closingQuote: "আপনাদের স্নেহময় উপস্থিতি আমাদের একান্ত কাম্য",
-        closingBlessing: "জীবনের নতুন পথে যাত্রার শুরুতে আপনাদের স্নেহময় উপস্থিতি ও আন্তরিক আশীর্বাদই আমাদের পরম পাথেয়।",
+        closingBlessing: "একসাথে নতুন অধ্যায় শুরু করার এই মুহূর্তে প্রিয়জনদের পাশে পাওয়া আমাদের কাছে সবচেয়ে বড় প্রাপ্তি। আপনাদের উপস্থিতি ও আশীর্বাদই আমাদের জীবনের অমূল্য উপহার।",
         closingFamilies: "ভালোবাসা ও নমস্কারসহ, চৌধুরী ও দেবনাথ পরিবার",
         ritModalHeader: "বাঙালি বিয়ের রীতিনীতি",
         ritBack: "ফিরে যান",
         playLabel: "শুনুন",
         pauseLabel: "বিরতি",
-        storyTeaserKicker: "আমাদের ৯ বছরের পথচলা",
+        storyTeaserKicker: "আমাদের ৯ বছরের বন্ধন",
         storyTeaserTitle: "ফেসবুক থেকে চিরসাথী",
         storyTeaserSub: "২০১৭ কল্যাণী · শিক্ষক দিবস · টিসিএস · চিরজীবন",
-        storyBtnLabel: "আমাদের ৯ বছরের গল্প দেখুন",
+        storyBtnLabel: "আমাদের গল্পের পথে একটু হাঁটুন",
         glanceTeaserKicker: "১১ – ১৩ ফেব্রু ২০২৭",
         glanceTeaserTitle: "এক নজরে মূল অনুষ্ঠানসূচি",
         glanceTeaserSub: "বৃদ্ধি · হলুদ · বিবাহ · রিসেপশনের সময়সূচি",
         glanceBtnLabel: "পূর্ণাঙ্গ সময়সূচি দেখুন",
-        exploreBtnLabel: "আশেপাশের স্থান ও শুক্রবার কলকাতা ভ্রমণ নির্দেশিকা"
+        exploreBtnLabel: "আশেপাশে ঘুরতে চান? রইল ছোট্ট ভ্রমণ নির্দেশিকা"
       }
     };
 
@@ -3828,13 +3839,48 @@
       const r = scrollWidget.getBoundingClientRect();
       spawnBurst(r.left + r.width / 2, r.top + 110, 34);
     }
-    tasselHandle.addEventListener('click', unrollScroll);
-    let dragStartY = null;
-    tasselHandle.addEventListener('pointerdown', e => { dragStartY = e.clientY; });
-    window.addEventListener('pointermove', e => {
-      if (dragStartY !== null && e.clientY - dragStartY > 22) { dragStartY = null; unrollScroll(); }
+    let dragStartX = null, dragStartY = null, tasselDrag = false, scrollMoved = false;
+    scrollWidget.addEventListener('click', e => {
+      if (scrollOpen || scrollMoved) return;
+      unrollScroll();
     });
-    window.addEventListener('pointerup', () => { dragStartY = null; });
+    scrollWidget.addEventListener('pointerdown', e => {
+      if (scrollOpen) return;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      scrollMoved = false;
+      tasselDrag = Boolean(e.target.closest('#tassel-handle, .scroll-bottom-roll'));
+    });
+    scrollWidget.addEventListener('touchmove', e => {
+      if (scrollOpen || dragStartY === null || !e.touches || !e.touches.length) return;
+      const dy = e.touches[0].clientY - dragStartY;
+      const dx = Math.abs(e.touches[0].clientX - (dragStartX ?? e.touches[0].clientX));
+      if (dy > 14 && dy > dx) {
+        e.preventDefault();
+        scrollMoved = true;
+        unrollScroll();
+        dragStartY = null;
+      }
+    }, { passive: false });
+    window.addEventListener('pointermove', e => {
+      if (scrollOpen || dragStartY === null) return;
+      const dy = e.clientY - dragStartY;
+      if (Math.abs(dy) > 8 || Math.abs(e.clientX - (dragStartX ?? e.clientX)) > 8) scrollMoved = true;
+      if ((tasselDrag && dy > 16) || dy > 26) {
+        dragStartY = null; dragStartX = null; tasselDrag = false;
+        unrollScroll();
+      }
+    });
+    window.addEventListener('pointerup', e => {
+      if (!scrollOpen && dragStartY !== null && !scrollMoved) {
+        unrollScroll();
+      }
+      dragStartX = null; dragStartY = null; tasselDrag = false;
+      setTimeout(() => { scrollMoved = false; }, 0);
+    });
+    window.addEventListener('pointercancel', () => {
+      dragStartX = null; dragStartY = null; tasselDrag = false; scrollMoved = false;
+    });
 
     function tickCountdown() {
       const target = new Date('2027-02-11T17:30:00+05:30').getTime();
@@ -4028,31 +4074,30 @@
     }
 
     let ritualsOpen = false;
-    function openRituals() {
+    function openRituals(fromPop) {
+      if (!fromPop) pushModalState('rituals');
       ritualsOpen = true;
       document.body.classList.add('in-rituals');
       ritModal.classList.add('open'); ritModal.setAttribute('aria-hidden', 'false');
       renderRitualSlide();
-      if (history.pushState && location.hash !== '#rituals') {
-        try { history.pushState({ rituals: true }, '', '#rituals'); } catch(e) {}
-      }
     }
-    function closeRituals(fromPop) {
+    function closeRituals(fromPop, restoreY) {
       if (!ritualsOpen) return;
       ritualsOpen = false;
       document.body.classList.remove('in-rituals');
       ritModal.classList.remove('open'); ritModal.setAttribute('aria-hidden', 'true');
       if (canvasActive && !document.hidden && !petalLoopId) tickPetals(performance.now());
-      if (!fromPop && history.state && history.state.rituals) {
-        try { history.back(); } catch(e) {}
+      if (!fromPop && history.state && history.state.modal === 'rituals') {
+        try { history.back(); } catch(e) { restorePageScroll(lastBaseScrollY); }
+      } else {
+        restorePageScroll(typeof restoreY === 'number' ? restoreY : lastBaseScrollY);
       }
     }
     function moveRitual(step) { ritIdx = (ritIdx + step + RITUALS.length) % RITUALS.length; renderRitualSlide(); }
 
-    document.getElementById('btn-explore-rituals').addEventListener('click', openRituals);
+    document.getElementById('btn-explore-rituals').addEventListener('click', () => openRituals(false));
     document.getElementById('rit-close').addEventListener('click', () => closeRituals(false));
     document.getElementById('rit-lang-btn').addEventListener('click', () => applyLang(lang === 'en' ? 'bn' : 'en'));
-    window.addEventListener('popstate', () => { if (ritualsOpen) closeRituals(true); });
     document.getElementById('rit-prev').addEventListener('click', () => moveRitual(-1));
     document.getElementById('rit-next').addEventListener('click', () => moveRitual(1));
 
@@ -4078,41 +4123,41 @@
       {
         art: "gh_01",
         pinEn: "2017", pinBn: "২০১৭",
-        yearEn: "2017 · KGEC", yearBn: "২০১৭ · কল্যাণী কলেজ",
+        yearEn: "Chapter 1 · KGEC", yearBn: "অধ্যায় ১ · কেজিইসি",
         moodEn: "Curious & Youthful", moodBn: "নতুন বন্ধুত্ব",
         icon: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2"/>',
-        titleEn: "First Connection — 2017",
-        titleBn: "প্রথম পরিচয় — ২০১৭",
-        descEn: "Two KGEC B.Tech students — Nilanjana (IT) and Bodhisatwa (ME) — sparked a lifelong bond over late-night Facebook chats.",
-        descBn: "কল্যাণী ইঞ্জিনিয়ারিং কলেজের দুই পড়ুয়া—IT-র নীলাঞ্জনা ও ME-র বোধিসত্ত্বের গল্প শুরু ২০১৭-র ফেসবুক চ্যাটে।",
-        quoteEn: "Two different branches, one glowing chat.",
-        quoteBn: "দুই ভিন্ন বিভাগ, তবু এক চ্যাটেই বাঁধা মন।"
+        titleEn: "Where It All Began",
+        titleBn: "যেখান থেকে শুরু",
+        descEn: "Among countless faces at KGEC, two paths quietly crossed. A little curiosity, a friend request, and a beginning neither of us saw coming.",
+        descBn: "কেজিইসি (KGEC)-র অগণিত মুখের ভিড়ে দুটি পথ নিঃশব্দে এসে মিশল। একটু কৌতূহল, একটি ফ্রেন্ড রিকোয়েস্ট—আর অজান্তেই শুরু হয়ে গেল এক নতুন অধ্যায়।",
+        quoteEn: "Some of life's most beautiful stories begin without us knowing.",
+        quoteBn: "জীবনের সবচেয়ে সুন্দর গল্পগুলো অনেক সময় অজান্তেই শুরু হয়।"
       },
       {
         art: "gh_02",
         pinEn: "5 Sep", pinBn: "৫ সেপ্ট",
-        yearEn: "5th September 2017", yearBn: "৫ই সেপ্টেম্বর, ২০১৭",
+        yearEn: "Chapter 2 · Sept 5th 2017", yearBn: "অধ্যায় ২ · ৫ই সেপ্টেম্বর, ২০১৭",
         moodEn: "Playful & Sweet", moodBn: "মিষ্টি শুরু",
         icon: '<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="none" stroke="currentColor" stroke-width="2"/>',
-        titleEn: "Love Begins — Teacher's Day",
-        titleBn: "ভালোবাসার শুরু — শিক্ষক দিবস",
-        descEn: "On Teacher's Day, she playfully became his 'IT teacher' — turning coding lessons into the day their love story officially began.",
-        descBn: "শিক্ষক দিবসে মিষ্টি 'আইটি শিক্ষিকা' সেজে তাঁকে কোডিং শেখাতেই ভালোবাসার প্রথম সূচনা।",
-        quoteEn: "His favorite teacher, his forever lesson.",
-        quoteBn: "জীবনের সবচেয়ে প্রিয় শিক্ষিকা।"
+        titleEn: "The Day We Became Us - Sept 5th 2017",
+        titleBn: "আমাদের এক হয়ে ওঠার দিন — ৫ই সেপ্টেম্বর, ২০১৭",
+        descEn: "A long walk, a little nervousness, and one question that changed everything — “Can I call you my boyfriend from now on?”. On that Teacher’s Day evening, he found his favourite teacher, and his forever lesson began.",
+        descBn: "একটি দীর্ঘ হাঁটা, একটুখানি দ্বিধা, আর সব বদলে দেওয়া সেই প্রশ্ন—“এখন থেকে কি তোমায় আমার বয়ফ্রেন্ড বলতে পারি?”। শিক্ষক দিবসের সেই সন্ধ্যায় সে খুঁজে পেল তার প্রিয় শিক্ষিকাকে, আর শুরু হলো আজীবনের পাঠ।",
+        quoteEn: "His favourite teacher, his forever lesson. ❤️",
+        quoteBn: "তার সবচেয়ে প্রিয় শিক্ষিকা, আর চিরজীবনের পাঠ। ❤️"
       },
       {
         art: "gh_03",
         pinEn: "College", pinBn: "কলেজ",
-        yearEn: "College Memories", yearBn: "কলেজের দিনগুলো",
+        yearEn: "Chapter 3 · College Days", yearBn: "অধ্যায় ৩ · কলেজের দিন",
         moodEn: "Nostalgic & Real", moodBn: "নস্টালজিক স্মৃতি",
         icon: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-        titleEn: "College Love & Everyday Joy",
-        titleBn: "কলেজ প্রেম ও প্রতিদিনকার স্মৃতি",
-        descEn: "Long walks after class, Kalyani station evenings, phuchka stalls & shared ice creams — simple campus moments turned priceless.",
-        descBn: "ক্লাসের পর দীর্ঘ হাঁটা, কল্যাণী স্টেশন আর কলেজের ফুচকা-আইসক্রিমের দোকান—সহজ স্মৃতিতে মোড়া সেরা দিন।",
-        quoteEn: "Kalyani Station & phuchka stalls witnessed it all.",
-        quoteBn: "কল্যাণী স্টেশন আর ফুচকার দোকান—সবেতেই ভালোবাসা।"
+        titleEn: "Our Favourite Kind of Ordinary ❤️",
+        titleBn: "আমাদের প্রিয় সাধারণ দিনগুলো ❤️",
+        descEn: "A few bunked classes, countless canteen conversations and walks that never seemed long enough. We walked, we talked, we laughed — sometimes forgetting that the day had an end.",
+        descBn: "কয়েকটা বাঙ্ক করা ক্লাস, ক্যান্টিনের অফুরন্ত আড্ডা আর শেষ না হওয়া হাঁটা। হেঁটেছি, গল্প করেছি, হেসেছি—কখনো কখনো ভুলেই গেছি দিনটা যে শেষ হতে চলেছে।",
+        quoteEn: "Our favourite subject was spending time together.",
+        quoteBn: "আমাদের সবচেয়ে প্রিয় বিষয় ছিল একসাথে সময় কাটানো।"
       },
       {
         art: "gh_04",
@@ -4214,6 +4259,35 @@
       }
     };
 
+    /* === UNIFIED SCROLL-PRESERVING HISTORY & NESTED MODAL STACK === */
+    let lastBaseScrollY = 0;
+    let isReconcilingHistory = false;
+    function getCurScrollY() { return window.scrollY || document.documentElement.scrollTop || 0; }
+    function restorePageScroll(targetY) {
+      if (typeof targetY !== 'number' || Number.isNaN(targetY)) return;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, targetY);
+      requestAnimationFrame(() => {
+        window.scrollTo(0, targetY);
+        document.documentElement.style.scrollBehavior = '';
+      });
+    }
+    function pushModalState(modalName, extra) {
+      const anyModalOpen = (typeof ritualsOpen !== 'undefined' && ritualsOpen) || storyOpen || glanceOpen || exploreOpen;
+      if (!anyModalOpen) {
+        const y = getCurScrollY();
+        lastBaseScrollY = y;
+        if (history.replaceState) {
+          try { history.replaceState({ ...(history.state || {}), scrollY: y }, ''); } catch(e) {}
+        }
+      }
+      if (history.pushState) {
+        try {
+          history.pushState({ modal: modalName, returnScrollY: lastBaseScrollY, ...(extra || {}) }, '', '#' + modalName);
+        } catch(e) {}
+      }
+    }
+
     const TOTAL_STOPS = 9;
     const STEP_MS = 4500;
     const stModal = document.getElementById('story-modal');
@@ -4273,9 +4347,7 @@
         card.innerHTML = `<img src="${STORY_ASSETS[m.key]}" alt="${m.en}" /><div class="st-polaroid-cap" data-mem-cap="${i}"></div>`;
         card.addEventListener('click', () => {
           stopStoryTimer();
-          document.getElementById('lb-img').src = STORY_ASSETS[m.key];
-          document.getElementById('lb-cap').textContent = (lang === 'bn' ? m.bn + ' — ' + m.subBn : m.en + ' — ' + m.subEn);
-          stLightbox.classList.add('open'); stLightbox.setAttribute('aria-hidden', 'false');
+          openLightbox(STORY_ASSETS[m.key], lang === 'bn' ? m.bn + ' — ' + m.subBn : m.en + ' — ' + m.subEn, false);
         });
         stMemGrid.appendChild(card);
       });
@@ -4423,10 +4495,27 @@
       }
     }
 
-    function openStory() {
+    function openLightbox(src, cap, fromPop) {
+      if (src) document.getElementById('lb-img').src = src;
+      if (cap) document.getElementById('lb-cap').textContent = cap;
+      stLightbox.classList.add('open'); stLightbox.setAttribute('aria-hidden', 'false');
+      if (!fromPop && history.pushState) {
+        try { history.pushState({ modal: 'story-lightbox', parentModal: 'story', storyIdx, returnScrollY: lastBaseScrollY }, '', '#story-lightbox'); } catch(e) {}
+      }
+    }
+    function closeLightbox(fromPop) {
+      if (!stLightbox.classList.contains('open')) return;
+      stLightbox.classList.remove('open'); stLightbox.setAttribute('aria-hidden', 'true');
+      if (!fromPop && history.state && history.state.modal === 'story-lightbox') {
+        try { history.back(); } catch(e) {}
+      }
+    }
+
+    function openStory(fromPop, targetIdx) {
       buildStoryUI();
-      storyIdx = 0;
+      storyIdx = (typeof targetIdx === 'number') ? targetIdx : 0;
       renderStoryStop(false);
+      if (!fromPop) pushModalState('story', { storyIdx });
       storyOpen = true;
       document.body.classList.add('in-story');
       document.getElementById('petal-canvas').classList.add('active');
@@ -4434,31 +4523,31 @@
       startPetals();
       updateMusicBtn();
       stModal.classList.add('open'); stModal.setAttribute('aria-hidden', 'false');
-      scheduleNextStop();
-      if (history.pushState && location.hash !== '#story') {
-        try { history.pushState({ story: true }, '', '#story'); } catch(e) {}
-      }
+      scheduleNextStop(STEP_MS);
     }
-    function closeStory(fromPop) {
+    function closeStory(fromPop, restoreY) {
       if (!storyOpen) return;
       stopStoryTimer();
+      storyHoldActive = false;
       storyOpen = false;
-      stLightbox.classList.remove('open');
+      stLightbox.classList.remove('open'); stLightbox.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('in-story');
       stModal.classList.remove('open'); stModal.setAttribute('aria-hidden', 'true');
-      if (!fromPop && history.state && history.state.story) {
-        try { history.back(); } catch(e) {}
+      if (!fromPop && history.state && (history.state.modal === 'story' || history.state.modal === 'story-lightbox')) {
+        try { history.back(); } catch(e) { restorePageScroll(lastBaseScrollY); }
+      } else {
+        restorePageScroll(typeof restoreY === 'number' ? restoreY : lastBaseScrollY);
       }
     }
 
-    document.getElementById('btn-open-story-end').addEventListener('click', openStory);
+    document.getElementById('btn-open-story-end').addEventListener('click', () => openStory(false, 0));
     document.getElementById('st-close').addEventListener('click', () => closeStory(false));
     document.getElementById('st-bottom-back').addEventListener('click', () => closeStory(false));
     document.getElementById('st-replay-btn').addEventListener('click', () => goToStoryStop(0, true));
     document.getElementById('st-music-btn').addEventListener('click', toggleMusic);
     document.getElementById('st-lang-slider').addEventListener('click', () => applyLang(lang === 'en' ? 'bn' : 'en'));
-    document.getElementById('lb-close').addEventListener('click', () => { stLightbox.classList.remove('open'); });
-    stLightbox.addEventListener('click', e => { if (e.target === stLightbox) stLightbox.classList.remove('open'); });
+    document.getElementById('lb-close').addEventListener('click', () => closeLightbox(false));
+    stLightbox.addEventListener('click', e => { if (e.target === stLightbox) closeLightbox(false); });
 
     let stTouchX = null;
     const stStageEl = document.getElementById('st-stage');
@@ -4550,7 +4639,8 @@
           </ul>
         </div>`).join('');
     }
-    function openGlance() {
+    function openGlance(fromPop) {
+      if (!fromPop) pushModalState('glance');
       renderGlance();
       glanceOpen = true;
       document.body.classList.add('in-glance');
@@ -4559,32 +4649,52 @@
       startPetals();
       updateMusicBtn();
       glModal.classList.add('open'); glModal.setAttribute('aria-hidden', 'false');
-      if (history.pushState && location.hash !== '#glance') {
-        try { history.pushState({ glance: true }, '', '#glance'); } catch(e) {}
-      }
     }
-    function closeGlance(fromPop) {
+    function closeGlance(fromPop, restoreY) {
       if (!glanceOpen) return;
       glanceOpen = false;
       document.body.classList.remove('in-glance');
       glModal.classList.remove('open'); glModal.setAttribute('aria-hidden', 'true');
-      if (!fromPop && history.state && history.state.glance) {
-        try { history.back(); } catch(e) {}
+      if (!fromPop && history.state && history.state.modal === 'glance') {
+        try { history.back(); } catch(e) { restorePageScroll(lastBaseScrollY); }
+      } else {
+        restorePageScroll(typeof restoreY === 'number' ? restoreY : lastBaseScrollY);
       }
     }
-    document.getElementById('btn-open-glance').addEventListener('click', openGlance);
+    document.getElementById('btn-open-glance').addEventListener('click', () => openGlance(false));
     document.getElementById('gl-close').addEventListener('click', () => closeGlance(false));
     document.getElementById('gl-bottom-back').addEventListener('click', () => closeGlance(false));
     document.getElementById('gl-music-btn').addEventListener('click', toggleMusic);
     document.getElementById('gl-lang-slider').addEventListener('click', () => applyLang(lang === 'en' ? 'bn' : 'en'));
-    window.addEventListener('popstate', () => { if (glanceOpen) closeGlance(true); });
     window.addEventListener('keydown', e => { if (glanceOpen && e.key === 'Escape') closeGlance(false); });
 
-    window.addEventListener('popstate', () => { if (storyOpen) closeStory(true); });
+    window.addEventListener('popstate', e => {
+      const st = e.state || {};
+      const target = st.modal || (location.hash ? location.hash.slice(1) : '');
+      if (stLightbox.classList.contains('open') && target !== 'story-lightbox') closeLightbox(true);
+      if (ritualsOpen && target !== 'rituals') closeRituals(true, st.scrollY ?? st.returnScrollY);
+      if (storyOpen && target !== 'story' && target !== 'story-lightbox') closeStory(true, st.scrollY ?? st.returnScrollY);
+      if (glanceOpen && target !== 'glance') closeGlance(true, st.scrollY ?? st.returnScrollY);
+      if (exploreOpen && target !== 'explore') closeExplore(true, st.scrollY ?? st.returnScrollY);
+
+      if (target === 'rituals' && !ritualsOpen) openRituals(true);
+      else if (target === 'story' && !storyOpen) openStory(true, st.storyIdx);
+      else if (target === 'story-lightbox') {
+        if (!storyOpen) openStory(true, st.storyIdx ?? 8);
+        openLightbox(null, null, true);
+      }
+      else if (target === 'glance' && !glanceOpen) openGlance(true);
+      else if (target === 'explore' && !exploreOpen) openExplore(true);
+
+      if (!target || (target !== 'rituals' && target !== 'story' && target !== 'story-lightbox' && target !== 'glance' && target !== 'explore')) {
+        const y = (typeof st.scrollY === 'number') ? st.scrollY : lastBaseScrollY;
+        restorePageScroll(y);
+      }
+    });
     window.addEventListener('keydown', e => {
       if (!storyOpen) return;
       if (e.key === 'Escape') {
-        if (stLightbox.classList.contains('open')) stLightbox.classList.remove('open');
+        if (stLightbox.classList.contains('open')) closeLightbox(false);
         else closeStory(false);
       } else if (e.key === 'ArrowRight' && !stLightbox.classList.contains('open') && storyIdx < TOTAL_STOPS - 1) {
         goToStoryStop(storyIdx + 1, true);
@@ -4794,11 +4904,11 @@
         exSlider.classList.toggle('is-bn', lang === 'bn');
         exSlider.setAttribute('aria-checked', String(lang === 'bn'));
       }
-      document.getElementById('ex-top-title').textContent = lang === 'bn' ? 'অতিথিদের ভ্রমণ নির্দেশিকা' : 'Guest Travel Guide';
+      document.getElementById('ex-top-title').textContent = lang === 'bn' ? 'অতিথিদের জন্য আমাদের ছোট্ট নির্দেশিকা' : 'A Little Guide for Our Guests';
       document.getElementById('ex-top-pill').textContent = lang === 'bn' ? 'ভ্রমণ তথ্য' : 'Travel Info';
       document.getElementById('ex-top-pill').style.whiteSpace = 'nowrap';
-      document.getElementById('ex-tab-near').textContent = lang === 'bn' ? 'আশেপাশের স্থান · স্বল্প দূরত্ব' : 'Nearby Places · Short Distance';
-      document.getElementById('ex-tab-kol').textContent = lang === 'bn' ? 'কলকাতা ভ্রমণ · শুক্র ১২ ফেব্রু' : 'Kolkata Guide · Fri 12 Feb';
+      document.getElementById('ex-tab-near').textContent = lang === 'bn' ? 'কাছাকাছি দর্শনীয় স্থান' : 'Places Close By';
+      document.getElementById('ex-tab-kol').textContent = lang === 'bn' ? 'কলকাতায় একটি দিন' : 'A Day in Kolkata';
       document.getElementById('ex-tab-near').classList.toggle('active', exTab === 'near');
       document.getElementById('ex-tab-kol').classList.toggle('active', exTab === 'kol');
 
@@ -4894,8 +5004,8 @@
       }
     }
 
-    function openExplore() {
-      exTab = 'near';
+    function openExplore(fromPop) {
+      if (!fromPop) pushModalState('explore');
       renderExplore();
       exploreOpen = true;
       document.body.classList.add('in-explore');
@@ -4904,27 +5014,24 @@
       startPetals();
       updateMusicBtn();
       exModal.classList.add('open'); exModal.setAttribute('aria-hidden', 'false');
-      document.getElementById('ex-scroll').scrollTop = 0;
-      if (history.pushState && location.hash !== '#explore') {
-        try { history.pushState({ explore: true }, '', '#explore'); } catch(e) {}
-      }
     }
-    function closeExplore(fromPop) {
+    function closeExplore(fromPop, restoreY) {
       if (!exploreOpen) return;
       exploreOpen = false;
       document.body.classList.remove('in-explore');
       exModal.classList.remove('open'); exModal.setAttribute('aria-hidden', 'true');
-      if (!fromPop && history.state && history.state.explore) {
-        try { history.back(); } catch(e) {}
+      if (!fromPop && history.state && history.state.modal === 'explore') {
+        try { history.back(); } catch(e) { restorePageScroll(lastBaseScrollY); }
+      } else {
+        restorePageScroll(typeof restoreY === 'number' ? restoreY : lastBaseScrollY);
       }
     }
-    document.getElementById('btn-open-explore').addEventListener('click', openExplore);
+    document.getElementById('btn-open-explore').addEventListener('click', () => { exTab = 'near'; document.getElementById('ex-scroll').scrollTop = 0; openExplore(false); });
     document.getElementById('ex-close').addEventListener('click', () => closeExplore(false));
     document.getElementById('ex-music-btn').addEventListener('click', toggleMusic);
     document.getElementById('ex-lang-slider').addEventListener('click', () => applyLang(lang === 'en' ? 'bn' : 'en'));
     document.getElementById('ex-tab-near').addEventListener('click', () => { exTab = 'near'; renderExplore(); document.getElementById('ex-scroll').scrollTop = 0; });
     document.getElementById('ex-tab-kol').addEventListener('click', () => { exTab = 'kol'; renderExplore(); document.getElementById('ex-scroll').scrollTop = 0; });
-    window.addEventListener('popstate', () => { if (exploreOpen) closeExplore(true); });
     window.addEventListener('keydown', e => { if (exploreOpen && e.key === 'Escape') closeExplore(false); });
 
     const io = new IntersectionObserver(entries => {
